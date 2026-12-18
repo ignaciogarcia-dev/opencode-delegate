@@ -1,0 +1,11 @@
+{
+  "name": "opencode-delegate",
+  "owner": { "name": "ignaciogarcia-dev" },
+  "plugins": [
+    {
+      "name": "opencode-delegate",
+      "source": "./",
+      "description": "Claude plans and reviews; a cheap model in OpenCode writes the code."
+    }
+  ]
+}

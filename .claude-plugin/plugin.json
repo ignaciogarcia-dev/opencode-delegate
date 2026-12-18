@@ -1,0 +1,6 @@
+{
+  "name": "opencode-delegate",
+  "version": "0.1.0",
+  "description": "Claude plans and reviews; a cheap model in OpenCode writes the code.",
+  "license": "MIT"
+}
