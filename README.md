@@ -5,8 +5,8 @@ Claude plans and reviews; a cheap model running in [OpenCode](https://opencode.a
 An MCP server for Claude Code. Claude sends the task to OpenCode (DeepSeek V4.1 Flash by default), waits,
 gets back the changed files, test results and a short diff, and sends fixes to the same worker session.
 
-In my benchmark (Laravel tickets, Opus 5.5 + DeepSeek V4.1 Flash) this cost 42–72% less than Opus alone,
-with the same pass rate.
+In my benchmark (Laravel tickets, Opus 5.5 + DeepSeek V4.1 Flash, same prompt for both) this cost 56–57% less
+than Opus alone on medium and large tasks, with the same pass rate. On a small task it saved 6%.
 
 ![Total cost per task: Opus alone vs. Opus + Flash](assets/cost-per-task.png)
 
@@ -35,11 +35,10 @@ Nothing else to install: it's plain Python, no dependencies.
 
 or just ask Claude to delegate the work to OpenCode.
 
-The savings come from how Claude orchestrates, not from the tool alone: in the benchmark, delegating
-without guidance cost only 6% less than Opus alone. One job for the whole task, short briefs that point
-to the spec instead of rewriting it, and tests once at the end brought it to 42–72% less. The server
-hands Claude [these rules](ocdelegate/orchestration.md) when it connects, so they apply whether or not
-you use the command.
+The savings depend on how Claude orchestrates: one job for the whole task, short briefs that point to
+the spec instead of rewriting it, and tests once at the end. The server hands Claude
+[these rules](ocdelegate/orchestration.md) when it connects, so they apply whether or not you use the
+command.
 
 > **Note:** OpenCode runs with `--auto`, so it edits files and runs commands without asking. Commit, push, ssh and sudo are blocked.
 
